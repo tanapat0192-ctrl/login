@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#8fd3ff,#dff7ff,#ffffff);
+}
+
+/* พื้นหลัง Animation */
+body::before{
+    content:"";
+    position:absolute;
+    width:300%;
+    height:300%;
+    background:
+    radial-gradient(circle,#ffffff55 2px,transparent 2px);
+    background-size:60px 60px;
+    animation:bgmove 25s linear infinite;
+}
+
+@keyframes bgmove{
+    from{transform:translate(0,0);}
+    to{transform:translate(-200px,-200px);}
+}
+
+/* Login Box */
+
+.login-box{
+    position:relative;
+    width:360px;
+    background:rgba(255,255,255,.95);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    animation:popup 1s;
+    z-index:2;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:scale(.5) rotate(-10deg);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+h2{
+    color:#2196f3;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    background:#eef9ff;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#42a5f5;
+    color:white;
+    font-size:17px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1e88e5;
+    transform:scale(1.05);
+}
+
+#error{
+    color:red;
+    margin-top:12px;
+}
+
+/* Welcome */
+
+#welcome{
+    display:none;
+    text-align:center;
+    animation:fade 1s;
+    z-index:2;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card{
+    position:relative;
+    background:white;
+    padding:45px;
+    border-radius:30px;
+    width:470px;
+    border:6px solid #7ec8ff;
+    box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+
+/* หัวใจรอบกรอบ */
+
+.card span{
+    position:absolute;
+    font-size:28px;
+    animation:heart 2s infinite;
+}
+
+@keyframes heart{
+    50%{
+        transform:scale(1.3);
+    }
+}
+
+.h1{top:-18px;left:15px;}
+.h2{top:-18px;right:15px;}
+.h3{bottom:-18px;left:15px;}
+.h4{bottom:-18px;right:15px;}
+
+.h5{top:45%;left:-15px;}
+.h6{top:45%;right:-15px;}
+
+h1{
+    color:#2196f3;
+    margin-bottom:20px;
+    font-size:42px;
+}
+
+.name{
+    color:#1565c0;
+    font-size:28px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.no{
+    margin-top:10px;
+    color:#555;
+    font-size:22px;
+}
+
+/* ดาวลอย */
+
+.star{
+    position:absolute;
+    font-size:22px;
+    animation:float 6s linear infinite;
+    opacity:.7;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+
+<h2>💙 Login 💙</h2>
+
+<input type="text" id="user" placeholder="Username">
+
+<input type="password" id="pass" placeholder="Password">
+
+<button onclick="login()">เข้าสู่ระบบ</button>
+
+<p id="error"></p>
+
+</div>
+
+<div id="welcome">
+
+<div class="card">
+
+<span class="h1">💙</span>
+<span class="h2">🤍</span>
+<span class="h3">🤍</span>
+<span class="h4">💙</span>
+<span class="h5">💙</span>
+<span class="h6">🤍</span>
+
+<h1>สวัสดีครับ 👋</h1>
+
+<div class="name">
+นาย ธนภัทร์ คงสุข
+</div>
+
+<div class="no">
+เลขที่ 13
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="admin" && p==="123456"){
+
+document.getElementById("loginBox").style.display="none";
+
+document.getElementById("welcome").style.display="block";
+
+createStars();
+
+}else{
+
+document.getElementById("error").innerHTML="❌ Username หรือ Password ไม่ถูกต้อง";
+
+}
+
+}
+
+function createStars(){
+
+for(let i=0;i<40;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.innerHTML=Math.random()>0.5?"💙":"🤍";
+
+s.style.left=Math.random()*100+"%";
+
+s.style.animationDuration=(Math.random()*5+4)+"s";
+
+s.style.fontSize=(Math.random()*20+18)+"px";
+
+document.body.appendChild(s);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
